@@ -5,6 +5,7 @@ pipeline {
         BACKEND_IMAGE = '60kaiii/crudback'
         DB_IMAGE = '60kaiii/crudmysql'
         STACK_NAME = 'app'
+        MANAGER_IP = '192.168.0.1'
     }
     stages {
         stage('Build') {
@@ -31,7 +32,7 @@ pipeline {
             }
         }
         stage('Test Canary') {
-            steps { sh 'curl -f http://localhost:8081/ || exit 1' }
+            steps { sh 'curl -f http://${MANAGER_IP}:8081/ || exit 1' }
         }
         stage('Promote to Production') {
             steps {
@@ -40,7 +41,7 @@ pipeline {
             }
         }
         stage('Final Check') {
-            steps { sh 'curl -f http://localhost:8080/ || exit 1' }
+            steps { sh 'curl -f http://${MANAGER_IP}:8080/ || exit 1' }
         }
     }
     post {
